@@ -1,0 +1,5 @@
+Toe;Warrior;Archer;Bot Shadow (Datorn);8
+Tor;Warrior;Archer;Bot Shadow (Datorn);7
+oleksii;Warrior;Mage;Bot Merlin (Datorn);22
+OLeksii;Archer;Warrior;OLeksii;8
+qqq;Warrior;Archer;Bot Shadow (Datorn);8
