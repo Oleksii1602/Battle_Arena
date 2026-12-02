@@ -18,7 +18,7 @@ public class MatchRecord implements Serializable {
     }
 
     public String toFormattedString() {
-        return String.format("Spelare: %s (%s) | Motståndare: Dator (%s) | Vinnare: %s | Antal rundor: %d",
+        return String.format("Player: %s (%s) | Opponent: Computer (%s) | Winner: %s | Total rounds: %d",
                 playerName, playerCharacter, opponentCharacter, winner, totalRounds);
     }
 

@@ -23,18 +23,18 @@ public class ClientHandler implements Runnable {
                 MatchRecord record = MatchRecord.fromString(rawData);
                 if (record != null) {
                     HistoryService.saveRecord(record);
-                    out.println("SUCCESS: Matchresultat sparat på servern.");
+                    out.println("SUCCESS: Match result has been saved in the server.");
                 } else {
-                    out.println("ERROR: Felaktigt dataformat.");
+                    out.println("ERROR: Wrong data format.");
                 }
             }
         } catch (IOException e) {
-            System.err.println("Fel vid hantering av klient: " + e.getMessage());
+            System.err.println("Error in handling of the client: " + e.getMessage());
         } finally {
             try {
                 socket.close();
             } catch (IOException e) {
-                System.err.println("Kunde inte stänga socket: " + e.getMessage());
+                System.err.println("Could not close socket: " + e.getMessage());
             }
         }
     }

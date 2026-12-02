@@ -1,5 +1,9 @@
-package battlearena;
+package test;
 
+import battlearena.ActionType;
+import battlearena.Game;
+import battlearena.Mage;
+import battlearena.Warrior;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

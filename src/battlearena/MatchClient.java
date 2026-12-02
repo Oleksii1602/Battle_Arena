@@ -22,11 +22,11 @@ public class MatchClient {
 
             out.println(record.toString());
             String response = in.readLine();
-            System.out.println("[Server Svar]: " + response);
+            System.out.println("[Server Answer]: " + response);
             return true;
         } catch (IOException e) {
-            System.err.println("[Varning] Kunde inte ansluta till MatchServer: " + e.getMessage());
-            System.err.println("[Info] Sparar inte resultat via nätverket just nu.");
+            System.err.println("[Warning] Could not connect to match server: " + e.getMessage());
+            System.err.println("[Info] Currently not saving result through the network.");
             return false;
         }
     }
