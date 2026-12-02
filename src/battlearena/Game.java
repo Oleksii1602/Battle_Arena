@@ -34,11 +34,11 @@ public class Game {
     public String executeTurn(Character attacker, Character defender, ActionType action) {
         if (action == ActionType.ATTACK) {
             int damage = attacker.attack(defender);
-            return attacker.getName() + " attackerar " + defender.getName() + " och gör " + damage + " skada!";
+            return attacker.getName() + " Attacks " + defender.getName() + " and does " + damage + " Damage!";
         } else if (action == ActionType.SPECIAL) {
             return attacker.useSpecialAbility(defender);
         }
-        return "Okänd handling.";
+        return "Unknown move.";
     }
 
     public ActionType getRandomOpponentAction() {
@@ -52,25 +52,21 @@ public class Game {
 
     public String getWinnerName() {
         if (!player.isAlive() && !opponent.isAlive()) {
-            return "Oavgjort";
+            return "Draw";
         } else if (player.isAlive()) {
             return player.getName();
         } else if (opponent.isAlive()) {
-            return opponent.getName() + " (Datorn)";
+            return opponent.getName() + " (Computer)";
         }
-        return "Ingen vinnare";
+        return "No winners";
     }
 
     public static Character createCharacter(int typeChoice, String name) {
-        switch (typeChoice) {
-            case 1:
-                return new Warrior(name);
-            case 2:
-                return new Mage(name);
-            case 3:
-                return new Archer(name);
-            default:
-                throw new IllegalArgumentException("Ogiltigt karaktärsval: " + typeChoice);
-        }
+       return switch(typeChoice) {
+          case 1 -> new Warrior(name);
+          case 2 -> new Mage(name);
+          case 3 -> new Archer(name);
+          default -> throw new IllegalArgumentException("Invalid character choice: " + typeChoice);
+       };
     }
 }
