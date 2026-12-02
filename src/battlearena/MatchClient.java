@@ -23,7 +23,7 @@ public class MatchClient {
             out.println(record.toString());
             String response = in.readLine();
             System.out.println("[Server Answer]: " + response);
-            return true;
+            return response != null && response.startsWith("SUCCESS");
         } catch (IOException e) {
             System.err.println("[Warning] Could not connect to match server: " + e.getMessage());
             System.err.println("[Info] Currently not saving result through the network.");

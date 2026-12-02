@@ -84,11 +84,27 @@ public class Main {
 
             String playerResult = game.executeTurn(playerChar, opponentChar, playerAction);
             System.out.println("> " + playerResult);
+            System.out.println(
+                playerChar.getName() + " HP: " +
+                    playerChar.getHp() + "/" +
+                    playerChar.getMaxHp());
+            System.out.println(
+                opponentChar.getName() + " HP: " +
+                    opponentChar.getHp() + "/" +
+                    opponentChar.getMaxHp());
 
             if (opponentChar.isAlive()) {
                 ActionType botAction = game.getRandomOpponentAction();
                 String botResult = game.executeTurn(opponentChar, playerChar, botAction);
                 System.out.println("> " + botResult);
+                System.out.println(
+                    playerChar.getName() + " HP: " +
+                        playerChar.getHp() + "/" +
+                        playerChar.getMaxHp());
+                System.out.println(
+                    opponentChar.getName() + " HP: " +
+                        opponentChar.getHp() + "/" +
+                        opponentChar.getMaxHp());
             }
         }
 

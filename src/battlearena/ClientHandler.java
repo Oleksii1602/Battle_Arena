@@ -17,17 +17,20 @@ public class ClientHandler implements Runnable {
     public void run() {
         try (BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
              PrintWriter out = new PrintWriter(socket.getOutputStream(), true)) {
-
+            
             String rawData = in.readLine();
-            if (rawData != null && !rawData.isEmpty()) {
-                MatchRecord record = MatchRecord.fromString(rawData);
-                if (record != null) {
-                    HistoryService.saveRecord(record);
-                    out.println("SUCCESS: Match result has been saved in the server.");
-                } else {
-                    out.println("ERROR: Wrong data format.");
-                }
+            if (rawData == null || rawData.isEmpty()) {
+                out.println("ERROR: No match data received.");
+                return;
             }
+            MatchRecord record = MatchRecord.fromString(rawData);
+            if (record != null) {
+                HistoryService.saveRecord(record);
+                out.println("SUCCESS: Match result has been saved in the server.");
+            } else {
+                out.println("ERROR: Wrong data format.");
+            }
+            
         } catch (IOException e) {
             System.err.println("Error in handling of the client: " + e.getMessage());
         } finally {

@@ -26,10 +26,20 @@ public class MatchRecord implements Serializable {
     public String toString() {
         return playerName + ";" + playerCharacter + ";" + opponentCharacter + ";" + winner + ";" + totalRounds;
     }
-
+    
+    
     public static MatchRecord fromString(String line) {
-        String[] parts = line.split(";");
-        if (parts.length < 5) return null;
-        return new MatchRecord(parts[0], parts[1], parts[2], parts[3], Integer.parseInt(parts[4]));
+        
+        String[] parts = line.split(";", -1);
+        
+        if (parts.length != 5) {return null;}
+        try {
+            int rounds = Integer.parseInt(parts[4]);
+            if (rounds < 1) {return null;}
+            return new MatchRecord(parts[0], parts[1], parts[2], parts[3], rounds);
+        } catch (NumberFormatException e) {
+            return null;
+        }
     }
+    
 }

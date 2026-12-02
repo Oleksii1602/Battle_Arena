@@ -43,16 +43,20 @@ public abstract class Character implements SpecialAbility {
             this.hp = hp;
         }
     }
-
+    
+    
     public int takeDamage(int amount) {
         if (amount < 0) {
             amount = 0;
         }
+        
+        int oldHp = this.hp;
         int actualHp = Math.max(0, this.hp - amount);
         this.hp = actualHp;
-        return amount;
+        return oldHp - this.hp;
     }
-
+    
+    
     public void heal(int amount) {
         if (amount > 0) {
             setHp(this.hp + amount);
