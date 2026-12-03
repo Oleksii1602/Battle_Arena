@@ -63,7 +63,7 @@ public class GameTest {
     }
     
     @Test
-    @DisplayName("Damage should return the actual amount of HP lost.")
+    @DisplayName("Test 6: Damage should return the actual amount of HP lost.")
     void testActualDamageReturned() {
         mage.takeDamage(85);
         int damage = mage.takeDamage(20);
@@ -72,7 +72,7 @@ public class GameTest {
     }
     
     @Test
-    @DisplayName("Warrior's shield should halve the next incoming damage")
+    @DisplayName("Test 7: Warrior's shield should halve the next incoming damage")
     void testWarriorShield() {
         warrior.useSpecialAbility(mage);
         int initialHp = warrior.getHp();
